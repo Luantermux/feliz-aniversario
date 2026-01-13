@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Eu Te Amo ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    animation: fadeIn 2s ease;
+}
+
+p {
+    font-size: 1.3em;
+    max-width: 600px;
+    animation: fadeIn 2s ease;
+}
+
+button {
+    margin-top: 30px;
+    padding: 15px 35px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 30px;
+    background: #ff5f9e;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,95,158,0.6);
+    transition: transform 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#contador {
+    margin-top: 30px;
+    font-size: 1.4em;
+    font-weight: bold;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    color: #ff5f9e;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+#fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+.bolo-container {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.bolo-texto {
+    font-size: 1.4em;
+    margin-bottom: 130px;
+}
+
+/* CONTAINER DO BOLO */
+.bolo {
+    position: relative;
+    width: 260px;
+    margin: auto;
+    perspective: 800px;
+}
+
+/* CAMADAS */
+.camada {
+    position: relative;
+    margin: auto;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,0.15), transparent),
+        linear-gradient(#f7b7c9, #e88aa5);
+    border-radius: 15px;
+    box-shadow:
+        inset 0 -12px rgba(0,0,0,0.15),
+        0 12px 20px rgba(0,0,0,0.35);
+}
+
+/* TAMANHOS DECRESCENTES */
+.camada.base {
+    width: 260px;
+    height: 80px;
+}
+
+.camada.meio {
+    width: 210px;
+    height: 70px;
+    margin-top: -25px;
+}
+
+.camada.topo {
+    width: 160px;
+    height: 60px;
+    margin-top: -22px;
+}
+
+/* TEXTURA DA MASSA */
+.camada::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.25), transparent 40%),
+        radial-gradient(circle at 80% 60%, rgba(0,0,0,0.1), transparent 45%);
+    pointer-events: none;
+}
+
+/* COBERTURA DO TOPO */
+.cobertura {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 45px;
+    background: linear-gradient(#ff6aa2, #e01470);
+    border-radius: 25px;
+    z-index: 5;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.35);
+}
+
+
+
+/* VELA */
+.vela {
+    position: absolute;
+    top: -68px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 60px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 6px,
+        #ffd1dc 6px,
+        #ffd1dc 12px
+    );
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+}
+
+/* CHAMA */
+.chama {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 30px;
+    background:
+        radial-gradient(circle at 50% 65%, #fff6a0, #ff9c00, #ff3c00);
+    border-radius: 50% 50% 50% 50%;
+    animation: chama 0.15s infinite alternate;
+}
+
+@keyframes chama {
+    from { transform: translateX(-50%) scale(1); opacity: 0.9; }
+    to { transform: translateX(-50%) scale(1.25); opacity: 1; }
+}
+
+.apagada {
+    display: none;
+}
+
+
+</style>
+</head>
+
+<body>
+  <canvas id="fireworks"></canvas>
+</body>
+
+<!-- 🎵 Música -->
+<audio id="musica" loop>
+  <source src="https://raw.githubusercontent.com/Luantermux/html/main/os-anjos-cantam.mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="container" id="content">
+    <h1 id="title"></h1>
+    <p>Desde o dia 11 de dezembro de 2025, minha vida mudou completamente.</p>
+    <button onclick="iniciar()">Começar 💖</button>
+</div>
+
+<script>
+const titleText = "Oi, meu amor ❤️ fiz essa simples surpresa para você";
+let i = 0;
+
+function typeTitle() {
+    if (i < titleText.length) {
+        document.getElementById("title").innerHTML += titleText.charAt(i);
+        i++;
+        setTimeout(typeTitle, 100);
+    }
+}
+typeTitle();
+
+// 📅 DATA DO NAMORO
+const dataInicio = new Date(2025, 11, 11);
+
+function iniciar() {
+    document.getElementById("musica").play();
+    mostrarContador();
+}
+
+function mostrarContador() {
+    document.getElementById("content").innerHTML = `
+        <h1>Estamos juntos há 💕</h1>
+        <div id="contador"></div>
+        <p>Cada segundo com você é um presente.</p>
+        <button onclick="telaFinal()">Tem algo que você precisa saber… 💖</button>
+    `;
+    atualizarContador();
+    setInterval(atualizarContador, 1000);
+    for(let i = 0; i < 40; i++) criarCoracao();
+}
+
+function atualizarContador() {
+    const agora = new Date();
+    let diff = agora - dataInicio;
+
+    const segundos = Math.floor(diff / 1000) % 60;
+    const minutos = Math.floor(diff / (1000 * 60)) % 60;
+    const horas = Math.floor(diff / (1000 * 60 * 60)) % 24;
+    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    document.getElementById("contador").innerHTML =
+        `${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos 💖`;
+}
+
+
+function telaFinal() {
+    document.body.style.background = "linear-gradient(120deg, #ff758c, #ff7eb3)";
+   document.getElementById("content").innerHTML = `
+    <h1 id="nome" style="font-size:3em;"></h1>
+    <h2 id="mensagem"></h2>
+
+    <button onclick="mostrarBolo()" style="margin-top:30px">
+        Faça um pedido 🎂
+    </button>
+
+        <p style="margin-top:20px">
+            Feliz aniversário, meu amor 🎉❤️<br>
+            Eu te amo infinitamente.
+        </p>
+    `;
+
+    escreverNome();
+    iniciarFogos();
+}
+
+
+const textoFinal = "Se eu pudesse escolher novamente… eu escolheria você em todas as vidas.";
+let j = 0;
+
+function escreverFinal() {
+    if (j < textoFinal.length) {
+        document.getElementById("finalText").innerHTML += textoFinal.charAt(j);
+        j++;
+        setTimeout(escreverFinal, 80);
+    }
+}
+
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+
+const nome = "Lorena ❤️";
+const mensagem = "Você é a melhor escolha da minha vida.";
+let n = 0;
+let m = 0;
+
+function escreverNome() {
+    if (n < nome.length) {
+        document.getElementById("nome").innerHTML += nome.charAt(n);
+        n++;
+        setTimeout(escreverNome, 120);
+    } else {
+        escreverMensagem();
+    }
+}
+
+function escreverMensagem() {
+    if (m < mensagem.length) {
+        document.getElementById("mensagem").innerHTML += mensagem.charAt(m);
+        m++;
+        setTimeout(escreverMensagem, 80);
+    }
+}
+
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.onresize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+};
+
+let particles = [];
+
+function iniciarFogos() {
+    setInterval(criarFogo, 800);
+    requestAnimationFrame(animarFogos);
+}
+
+function criarFogo() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+
+    for (let i = 0; i < 80; i++) {
+        particles.push({
+            x,
+            y,
+            angle: Math.random() * Math.PI * 2,
+            speed: Math.random() * 4 + 2,
+            radius: 2,
+            alpha: 1,
+            color: `hsl(${Math.random() * 360}, 100%, 60%)`
+        });
+    }
+}
+
+function animarFogos() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        p.alpha -= 0.015;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+
+        if (p.alpha <= 0) particles.splice(index, 1);
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animarFogos);
+}
+
+
+function mostrarBolo() {
+    const container = document.createElement("div");
+    container.className = "bolo-container";
+
+    container.innerHTML = `
+        <p class="bolo-texto">Clique na vela para apagar 🕯️</p>
+
+        <div class="bolo">
+            <div class="vela" onclick="apagarVela()">
+                <div class="chama" id="chama"></div>
+            </div>
+
+            <div class="cobertura">
+                <div class="gotas">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <div class="camada topo"></div>
+            <div class="camada meio"></div>
+            <div class="camada base"></div>
+        </div>
+    `;
+
+    document.getElementById("content").appendChild(container);
+}
+
+
+
+function apagarVela() {
+    document.getElementById("chama").classList.add("apagada");
+
+    setTimeout(() => {
+        document.getElementById("content").innerHTML += `
+        <style>
+           body{
+            overflow-y: auto;
+           }
+          
+           hr{
+             border: 1px solid #1b66ff;
+             width: 800px;
+             display: flex
+             align-items: center;
+           }
+        </style>
+            <h2 style="margin-top:30px">
+                Pedido feito 🎉💖<br>
+                Que todos os seus sonhos se realizem, Minha princesa.</h2>
+                <hr>
+            
+        `;
+    }, 800);
+}
+
+
+
+</script>
